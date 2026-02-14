@@ -5,6 +5,8 @@ if (!isset($_SESSION['loggedin'])) {
     exit;
 }
 include '../db.php';
+include __DIR__ . '/../config.php';
+$base_path = rtrim($site_settings['base_path'] ?? '', '/');
 
 $error = '';
 $success = '';
@@ -137,7 +139,7 @@ if ($editing_id > 0) {
           <h1 class="text-3xl font-extrabold tracking-tight">پنل مدیریت محصولات</h1>
         </div>
         <div class="flex gap-2">
-          <a class="rounded-2xl bg-white/5 px-4 py-2 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10" href="/shop/index.php">نمایش سایت</a>
+          <a class="rounded-2xl bg-white/5 px-4 py-2 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10" href="<?php echo htmlspecialchars($base_path); ?>/index.php">نمایش سایت</a>
           <a class="rounded-2xl bg-rose-500/15 px-4 py-2 text-sm font-semibold text-rose-200 ring-1 ring-rose-500/30 transition hover:bg-rose-500/20" href="logout.php">خروج</a>
         </div>
       </div>

@@ -38,10 +38,10 @@ function is_hex_color($value) {
         اینجا رنگ‌ها فقط «رنگ» نیستند؛ هر محصول با یک <b>پایه رنگ</b> مشخص و <b>شرایط پخت</b> استاندارد تولید می‌شود تا نتیجه نهایی دقیقاً همان چیزی باشد که می‌خواهید.
       </p>
       <div class="flex flex-wrap gap-3 animate-floatUp" style="animation-delay: 220ms">
-        <a href="/shop/products.php" class="rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-bold text-emerald-950 transition hover:bg-emerald-400">
+        <a href="<?php echo htmlspecialchars($base ?? ''); ?>/products.php" class="rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-bold text-emerald-950 transition hover:bg-emerald-400">
           مشاهده آرشیو محصولات
         </a>
-        <a href="/shop/contact.php" class="rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
+        <a href="<?php echo htmlspecialchars($base ?? ''); ?>/contact.php" class="rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
           درخواست مشاوره / استعلام
         </a>
       </div>
@@ -90,7 +90,7 @@ function is_hex_color($value) {
       <h2 class="text-2xl font-extrabold tracking-tight">محصولات منتخب</h2>
       <p class="mt-1 text-sm text-white/60">آخرین رنگ‌های اضافه‌شده به آرشیو</p>
     </div>
-    <a href="/shop/products.php" class="rounded-2xl bg-white/5 px-4 py-2 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
+    <a href="<?php echo htmlspecialchars($base ?? ''); ?>/products.php" class="rounded-2xl bg-white/5 px-4 py-2 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
       مشاهده همه
     </a>
   </div>
@@ -181,7 +181,7 @@ function is_hex_color($value) {
         <?php echo htmlspecialchars($site_settings['about_short'] ?? $site_settings['about_text'] ?? 'کارخانه رنگ‌های صنعتی با تجربه در تولید رنگ‌های پایه‌دار و شرایط پخت استاندارد.'); ?>
       </p>
     </div>
-    <a href="/shop/about.php" class="shrink-0 rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
+    <a href="<?php echo htmlspecialchars($base ?? ''); ?>/about.php" class="shrink-0 rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
       بیشتر بدانید
     </a>
   </div>

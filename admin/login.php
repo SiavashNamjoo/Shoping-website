@@ -1,5 +1,7 @@
 <?php
 session_start();
+include __DIR__ . '/../config.php';
+$base_path = rtrim($site_settings['base_path'] ?? '', '/');
 
 $error = '';
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -78,7 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           </div>
 
           <div class="mt-6 text-center">
-            <a href="/shop/index.php" class="text-sm text-white/70 underline decoration-white/20 underline-offset-4 transition hover:text-white">بازگشت به سایت</a>
+            <a href="<?php echo htmlspecialchars($base_path); ?>/index.php" class="text-sm text-white/70 underline decoration-white/20 underline-offset-4 transition hover:text-white">بازگشت به سایت</a>
           </div>
         </div>
       </div>

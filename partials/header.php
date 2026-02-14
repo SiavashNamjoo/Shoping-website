@@ -1,7 +1,7 @@
 <?php
 // Shared header for all public pages (RTL + Tailwind CDN)
 // Requires: include 'config.php' before including this file (so $site_settings exists)
-
+$base = rtrim($site_settings['base_path'] ?? '', '/');
 $page_title = isset($page_title) ? $page_title : ($site_settings['site_title'] ?? 'سایت کارخانه رنگ');
 $active_nav = isset($active_nav) ? $active_nav : '';
 ?>
@@ -49,7 +49,7 @@ $active_nav = isset($active_nav) ? $active_nav : '';
 <body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500/20 selection:text-emerald-50">
   <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-      <a href="/shop/index.php" class="group flex items-center gap-3">
+      <a href="<?php echo htmlspecialchars($base); ?>/index.php" class="group flex items-center gap-3">
         <div class="h-10 w-10 overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/10">
           <?php if (!empty($site_settings['site_logo'])): ?>
             <img src="<?php echo htmlspecialchars($site_settings['site_logo']); ?>" alt="لوگو" class="h-full w-full object-cover">
@@ -66,10 +66,10 @@ $active_nav = isset($active_nav) ? $active_nav : '';
       <nav class="hidden items-center gap-2 text-sm md:flex">
         <?php
           $nav = [
-            'home' => ['label' => 'خانه', 'href' => '/shop/index.php'],
-            'products' => ['label' => 'محصولات', 'href' => '/shop/products.php'],
-            'about' => ['label' => 'درباره ما', 'href' => '/shop/about.php'],
-            'contact' => ['label' => 'تماس با ما', 'href' => '/shop/contact.php'],
+            'home' => ['label' => 'خانه', 'href' => $base . '/index.php'],
+            'products' => ['label' => 'محصولات', 'href' => $base . '/products.php'],
+            'about' => ['label' => 'درباره ما', 'href' => $base . '/about.php'],
+            'contact' => ['label' => 'تماس با ما', 'href' => $base . '/contact.php'],
           ];
           foreach ($nav as $key => $item) {
             $is_active = ($active_nav === $key);

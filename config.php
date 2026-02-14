@@ -1,8 +1,11 @@
 <?php
 // تنظیمات سایت - اینا رو می‌تونی از پنل عوض کنی
+// base_path: خودکار تشخیص داده می‌شود. اگر می‌خوای دستی بذاری، خط زیر را حذف کن و یکی از دو مقدار را بگذار
+$base_path_auto = (strpos($_SERVER['SCRIPT_NAME'] ?? '', '/shop/') === 0) ? '/shop' : '';
 $site_settings = [
+    'base_path'        => $base_path_auto,   // ''=ریشه دامنه | '/shop'=زیرپوشه
     'site_title'       => 'آلافام آسیا',          // عنوان سایت
-    'site_logo'        => 'https://example.com/logo.png',   // لینک لوگو (یا مسیر لوکال مثل /shop/images/logo.png)
+    'site_logo'        => 'https://example.com/logo.png',   // لینک لوگو (یا /images/logo.png برای ریشه دامنه)
     'site_description' => 'بهترین رنگ‌ها با کیفیت بالا و قیمت مناسب', // توضیح کوتاه
     'footer_text'      => '© ۱۴۰۴ آلافام آسیا - همه حقوق محفوظ است', // متن پایین صفحه
     'about_text'       => 'ما متخصص رنگ‌های صنعتی و ساختمانی هستیم...', // متن درباره ما یا هر صفحه دیگه

@@ -30,13 +30,14 @@ include __DIR__ . '/partials/header.php';
 </section>
 
 <section class="mt-8 flex flex-wrap gap-3">
-  <a href="/shop/contact.php#form" class="rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-bold text-emerald-950 transition hover:bg-emerald-400">
+  <?php $base = rtrim($site_settings['base_path'] ?? '', '/'); ?>
+  <a href="<?php echo htmlspecialchars($base); ?>/contact.php#form" class="rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-bold text-emerald-950 transition hover:bg-emerald-400">
     استعلام قیمت
   </a>
-  <a href="/shop/contact.php#form" class="rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
+  <a href="<?php echo htmlspecialchars($base); ?>/contact.php#form" class="rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
     مشاوره فنی
   </a>
-  <a href="/shop/products.php" class="rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
+  <a href="<?php echo htmlspecialchars($base); ?>/products.php" class="rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
     مشاهده کاتالوگ محصولات
   </a>
 </section>

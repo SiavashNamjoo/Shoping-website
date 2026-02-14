@@ -4,6 +4,7 @@ include 'config.php';
 
 $page_title = ($site_settings['site_title'] ?? 'کارخانه رنگ') . ' | محصولات';
 $active_nav = 'products';
+$base_path = rtrim($site_settings['base_path'] ?? '', '/');
 
 function is_hex_color($value) {
   return is_string($value) && preg_match('/^#[0-9a-fA-F]{6}$/', $value);
@@ -124,7 +125,7 @@ include __DIR__ . '/partials/header.php';
       <button type="submit" class="rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-emerald-950 transition hover:bg-emerald-400">
         اعمال فیلتر
       </button>
-      <a href="/shop/products.php" class="rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
+      <a href="<?php echo htmlspecialchars($base_path); ?>/products.php" class="rounded-2xl bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 ring-1 ring-white/10 transition hover:bg-white/10">
         پاک کردن
       </a>
       <div class="mr-auto text-xs text-white/50 self-center">

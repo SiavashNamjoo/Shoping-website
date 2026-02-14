@@ -10,7 +10,8 @@
       </div>
       <div class="flex flex-col gap-2 text-sm text-white/60 md:items-end">
         <div><?php echo htmlspecialchars($site_settings['footer_text'] ?? ''); ?></div>
-        <a class="text-white/70 underline decoration-white/20 underline-offset-4 transition hover:text-white" href="/shop/admin/login.php">ورود ادمین</a>
+        <?php $base = rtrim($site_settings['base_path'] ?? '', '/'); ?>
+        <a class="text-white/70 underline decoration-white/20 underline-offset-4 transition hover:text-white" href="<?php echo htmlspecialchars($base); ?>/admin/login.php">ورود ادمین</a>
       </div>
     </div>
   </footer>
